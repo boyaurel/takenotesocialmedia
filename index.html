@@ -229,9 +229,9 @@ const DEFAULT={settings:{startIndex:0,sound:true,markers:true,badge:'3'},posts:[
   commentsText:'kareem.cooks | recipe: garlic, chilli, butter, parmesan, pasta water. that is it. | 9120\nfoodie.amal | making this tonight | 2011\nbenny | the cheese pull at the end 😮‍💨 | 877'},
  {id:'p3',user:'coco.the.toypoodle',verified:false,caption:'she heard the treat bag from three rooms away 🐩 #toypoodle #poodlesofswirl #doglife',sound:'Silly Walk · Funny Tunes',likes:91400,comments:1203,reposts:7200,shares:6100,saves:5200,overlay:'when you hear the fridge open',palette:2,green:false,
   commentsText:'nora.k | the little bounce 😭 | 3301\nrayyan | my poodle does the exact same thing | 1288\nella.grooms | those curls are perfect, who is her groomer?? | 940'},
- {id:'p4',user:'thestacks.sara',verified:true,caption:'Someone found a handwritten note tucked inside a returned library book… and now the whole city is trying to figure out who wrote it 👀📚 Part 1 #TakeNote #librarynote #unsolved #bookworm',sound:'original audio · thestacks.sara',likes:1240000,comments:48300,reposts:121000,shares:92400,saves:186000,overlay:'',palette:3,green:false,
-  commentsText:'nightowl.reads | who else immediately went to check their own library books 😭 | 8421\njamal.k | the handwriting looks so old?? this has to be decades old | 5210\npriya_writes | PART 2 PLEASE I need to know | 4987\nquiet.librarian | librarian here. we have been talking about this all week at work 👀 | 3302\ntheo.m | calling it now, someone is going to find the person who wrote it | 2215\nhannah.b | @mira.j this is literally our library?? | 1876\nskeptic_sam | marketing stunt. 100%. | 954\nluna.reads | the fact that it was folded into THAT book though… | 802\nomar.a | not me tearing up over a note from a stranger at 2am | 640\nthestacks.sara | part 2 is coming, I promise 🤫 | 12400'},
- {id:'p5',user:'move.with.nadia',verified:false,caption:'day 12 of trying to learn this routine 😅 #dancechallenge #progress',sound:'Midnight Drive · Neon Club',likes:67300,comments:904,reposts:2100,shares:1500,saves:2300,overlay:'day 12. still not there.',palette:4,green:false,
+ {id:'p4',user:'thestacks.sara',verified:true,caption:'I found a handwritten love note tucked inside a library book I borrowed… and I can\'t stop thinking about who wrote it 👀📚 Help me find them?? Part 1 #TakeNote #librarynote #unsolved #bookworm',sound:'original audio · thestacks.sara',likes:1240000,comments:48300,reposts:121000,shares:92400,saves:186000,overlay:'',palette:3,green:false,
+  commentsText:'nightowl.reads | who else immediately went to check their own library books 😭 | 8421\njamal.k | the handwriting looks so old?? this has to be decades old | 5210\npriya_writes | PART 2 PLEASE I need to know | 4987\nquiet.librarian | librarian here. we have been talking about this all week at work 👀 | 3302\ntheo.m | calling it now, you\'re going to find the person who wrote it | 2215\nhannah.b | @mira.j this is literally our library?? | 1876\nskeptic_sam | marketing stunt. 100%. | 954\nluna.reads | the fact that it was folded into THAT book though… | 802\nomar.a | not me tearing up over a note from a stranger at 2am | 640\nthestacks.sara | I\'m going back to the library tomorrow. part 2 soon, I promise 🤫 | 12400'},
+ {id:'p5',user:'move.with.nico',verified:false,caption:'day 12 of trying to learn this routine 😅 #dancechallenge #progress',sound:'Midnight Drive · Neon Club',likes:67300,comments:904,reposts:2100,shares:1500,saves:2300,overlay:'day 12. still not there.',palette:4,green:false,
   commentsText:'yas.dances | you are SO close | 1022\ncoach.ella | the arms on the 3rd count 👌 | 410'},
  {id:'p6',user:'office.chaos.daily',verified:false,caption:'nobody: / my manager at 4:59pm on a Friday: #worklife #relatable',sound:'original audio · office.chaos.daily',likes:356000,comments:5120,reposts:38800,shares:44100,saves:9800,overlay:'"quick question before you go"',palette:5,green:false,
   commentsText:'faisal.h | this is a personal attack | 6610\nmeg.t | sending this to my whole team | 3009'}
@@ -245,6 +245,11 @@ const fmt=n=>{n=Number(n)||0;return n>=1e6?tr(n/1e6)+'M':n>=1e4?tr(n/1e3)+'K':n.
 const clone=o=>JSON.parse(JSON.stringify(o));
 const KEY='swirl-feed-v2';
 let cfg;try{cfg=JSON.parse(localStorage.getItem(KEY))||clone(DEFAULT)}catch(e){cfg=clone(DEFAULT)}
+{const OLD={p4:{caption:'Someone found a handwritten note tucked inside a returned library book… and now the whole city is trying to figure out who wrote it 👀📚 Part 1 #TakeNote #librarynote #unsolved #bookworm'},p5:{user:'move.with.nadia'}};
+ (cfg.posts||[]).forEach(p=>{const o=OLD[p.id],d=DEFAULT.posts.find(x=>x.id===p.id);if(!o||!d)return;let ch=false;
+  for(const k in o)if(p[k]===o[k]){p[k]=d[k];ch=true}
+  if(p.id==='p4'&&p.commentsText&&p.commentsText.indexOf('part 2 is coming, I promise')>=0){p.commentsText=d.commentsText;ch=true}
+  if(ch)try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}})}
 {const q=cfg.posts&&cfg.posts.find(p=>p.id==='p3'&&p.user==='biscuit.the.corgi');if(q){const d=DEFAULT.posts.find(p=>p.id==='p3');for(const k of ['user','caption','commentsText'])q[k]=d[k];try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
 const urls={},st={};
@@ -480,7 +485,7 @@ function refreshPost(i){const old=feed.querySelector(`.post[data-i="${i}"]`);if(
  if(io){io.unobserve(old);io.observe(el)}old.replaceWith(el);
  if(i===cur){cur=-1;activate(el)}}
 async function loadFolder(onEach){
- const s0=cfg.settings.startIndex||0;
+ const s0=Math.min(cfg.settings.startIndex||0,Math.max(0,cfg.posts.length-1));if(!cfg.posts.length)return;
  const one=async(p,i)=>{
   const d=diag[p.id]={};
   if(!urls[p.id+':avatar'])findMedia('avatars',i+1,'image').then(r=>{d.avatar=r;if(r.src){urls[p.id+':avatar']=r.src;onEach&&onEach(i)}});
